@@ -501,7 +501,8 @@ class TargetAndroid(Target):
                 'could not parse package "{}"'.format(package_name))
             version = package_name.split(';')[1]
 
-            build_tools_versions.append(parse(version))
+            # build_tools_versions.append(parse(version))
+            build_tools_versions.append((parse(version), version))
 
         return build_tools_versions
 
@@ -591,10 +592,13 @@ class TargetAndroid(Target):
         if not available_v_build_tools:
             self.logger.error('Did not find any build tools available to download')
 
-        latest_v_build_tools = sorted(available_v_build_tools)[-1]
-        if latest_v_build_tools > installed_v_build_tools:
+        #latest_v_build_tools = sorted(available_v_build_tools)[-1]
+        #if latest_v_build_tools > installed_v_build_tools:
+        latest_parsed, latest_raw = max(available_v_build_tools, key=lambda x: x[0])
+        if latest_parsed > installed_v_build_tools:
             if not skip_upd:
-                self._android_update_sdk(f"build-tools;{latest_v_build_tools}")
+                self._android_update_sdk(f"build-tools;{latest_raw}")
+                # self._android_update_sdk(f"build-tools;{latest_v_build_tools}")
                 installed_v_build_tools = latest_v_build_tools
             else:
                 self.logger.info(
