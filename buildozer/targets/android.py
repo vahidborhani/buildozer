@@ -602,7 +602,7 @@ class TargetAndroid(Target):
                         latest_v_build_tools[0]))
 
         # 2. check aidl can be run
-        self._check_aidl(installed_v_build_tools)
+        self._check_aidl(latest_v_build_tools[1])
 
         # 3. finally, install the android for the current api
         self.logger.info('Downloading platform api target if necessary')
@@ -622,7 +622,7 @@ class TargetAndroid(Target):
 
     def _check_aidl(self, v_build_tools):
         self.logger.debug('Check that aidl can be executed')
-        v_build_tools = self._read_version_subdir(self.android_sdk_dir,
+        # v_build_tools = self._read_version_subdir(self.android_sdk_dir,
                                                   'build-tools')
         aidl_cmd = join(self.android_sdk_dir, 'build-tools',
                         str(v_build_tools), 'aidl')
