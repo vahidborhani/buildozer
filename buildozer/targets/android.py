@@ -622,8 +622,6 @@ class TargetAndroid(Target):
 
     def _check_aidl(self, v_build_tools):
         self.logger.debug('Check that aidl can be executed')
-        # v_build_tools = self._read_version_subdir(self.android_sdk_dir,
-                                                  'build-tools')
         aidl_cmd = join(self.android_sdk_dir, 'build-tools',
                         str(v_build_tools), 'aidl')
         buildops.checkbin('Aidl', aidl_cmd)
